@@ -122,7 +122,7 @@ cd frontend && npm install && cd ..
 
 ### 1. Launch the Interactive v0 Tool (React + FastAPI)
 
-> 🌐 **Live Cloud App**: Access the hosted deployment directly at **[rideops-escalation-gate.streamlit.app](https://rideops-escalation-gate-9jhw3dinn2dvcn6megkmic.streamlit.app/)**.
+> 🌐 **Live Cloud App**: Access the hosted deployment directly at **[https://rideops-escalation-gate.onrender.com/](https://rideops-escalation-gate.onrender.com/)**.
 
 To interact with the live Decision Support Gate and Operations Cockpit locally, run the API and the React app in two terminals:
 
