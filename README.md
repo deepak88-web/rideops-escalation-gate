@@ -6,7 +6,7 @@
 [![Pipeline](https://img.shields.io/badge/pipeline-passing-brightgreen.svg)](run_pipeline.py)
 [![Status](https://img.shields.io/badge/status-production--ready-success.svg)]()
 
-> 🚀 **Live Cloud Deployment**: [https://rideops-escalation-gate-9jhw3dinn2dvcn6megkmic.streamlit.app/](https://rideops-escalation-gate-9jhw3dinn2dvcn6megkmic.streamlit.app/)
+> 🚀 **Live Cloud Deployment**: [https://rideops-escalation-gate.onrender.com/](https://rideops-escalation-gate.onrender.com/)
 >
 > **Predictive Escalation Gate, Operational Intelligence & Triage Analytics for RideOps Support Tickets**
 
