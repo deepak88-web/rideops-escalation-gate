@@ -16,6 +16,7 @@ from tests.test_models import TestModels
 from tests.test_override_logger import TestOverrideLogger
 from tests.test_known_issues_and_upload import TestKnownIssuesAndUpload
 from tests.test_pipeline_integration import TestPipelineIntegration
+from tests.test_api import TestApi
 
 
 def run_all_tests():
@@ -29,6 +30,7 @@ def run_all_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestOverrideLogger))
     suite.addTests(loader.loadTestsFromTestCase(TestKnownIssuesAndUpload))
     suite.addTests(loader.loadTestsFromTestCase(TestPipelineIntegration))
+    suite.addTests(loader.loadTestsFromTestCase(TestApi))
 
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
