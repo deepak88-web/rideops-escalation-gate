@@ -1,6 +1,7 @@
 # RideOps Escalation Gate
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rideops-escalation-gate-9jhw3dinn2dvcn6megkmic.streamlit.app/)
+[![React](https://img.shields.io/badge/frontend-React%20%2B%20Tailwind%20CSS-61dafb.svg)](frontend/)
+[![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](backend/main.py)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Pipeline](https://img.shields.io/badge/pipeline-passing-brightgreen.svg)](run_pipeline.py)
 [![Status](https://img.shields.io/badge/status-production--ready-success.svg)]()
@@ -66,14 +67,23 @@ rideops-escalation-gate/
 │   ├── utils/                          # Statistical hypothesis testing (Section I)
 │   ├── models/                         # ML gate models, leakage guard, baseline, NLP (Section J)
 │   └── visualization/                  # Headless diagnostic figure generation
+├── backend/                            # FastAPI REST API (replaces the Streamlit layer)
+│   ├── main.py                         # Routes: triage gate, known issues, cockpit, uploads
+│   ├── schemas.py                      # Request validation (taxonomy-aware)
+│   └── services.py                     # Model loading, per-session datasets, checklists, presets
+├── frontend/                           # React + Tailwind CSS single-page app (Vite)
+│   └── src/
+│       ├── pages/                      # TriageGate, HistoricalQuality, Cockpit, AgentQuality, DataRefresh
+│       ├── components/                 # Sidebar & shared UI components
+│       └── api.js                      # Fetch client for the FastAPI backend
 ├── tests/                              # Automated unit & integration testing suite
+│   ├── test_api.py                     # FastAPI endpoint integration tests
 │   ├── test_data_quality.py
 │   ├── test_features.py
 │   ├── test_analysis.py
 │   ├── test_models.py
 │   ├── test_pipeline_integration.py
 │   └── run_tests.py                    # Fast automated test runner
-├── app.py                              # Working v0 Streamlit web application
 ├── requirements.txt                    # Project dependencies
 └── run_pipeline.py                     # Master pipeline execution CLI
 ```
@@ -101,21 +111,44 @@ source .venv/bin/activate
 
 # Install required dependencies
 pip install -r requirements.txt
+
+# Install frontend dependencies (Node.js 18+ required)
+cd frontend && npm install && cd ..
 ```
 
 ---
 
 ## 4. Execution & Automated Pipeline
 
-### 1. Launch the Interactive v0 Tool (Streamlit App)
+### 1. Launch the Interactive v0 Tool (React + FastAPI)
 
 > 🌐 **Live Cloud App**: Access the hosted deployment directly at **[rideops-escalation-gate.streamlit.app](https://rideops-escalation-gate-9jhw3dinn2dvcn6megkmic.streamlit.app/)**.
 
-To interact with the live Decision Support Gate and Operations Cockpit locally:
+To interact with the live Decision Support Gate and Operations Cockpit locally, run the API and the React app in two terminals:
 
 ```bash
-streamlit run app.py
+# Terminal 1 - FastAPI backend (http://localhost:8000, interactive docs at /docs)
+uvicorn backend.main:app --reload --port 8000
+
+# Terminal 2 - React + Tailwind frontend (http://localhost:5173)
+cd frontend
+npm run dev
 ```
+
+**Single-server mode** (what Docker uses): build the frontend once and let FastAPI serve it.
+
+```bash
+cd frontend && npm run build && cd ..
+uvicorn backend.main:app --port 8000      # open http://localhost:8000
+```
+
+**Docker:**
+
+```bash
+docker build -t rideops-escalation-gate .
+docker run -p 8000:8000 rideops-escalation-gate
+```
+
 * **L1 Support Agent View**: Test ticket escalation scenarios live, view avoidable probabilities, and receive dynamic diagnostic checklists.
 * **Operations Cockpit**: Filter the 48 open backlog tickets, examine Karan's speed vs. quality trade-off, and track repeat-contact surges.
 
@@ -235,7 +268,7 @@ Rather than acting as a hard automated barrier, the RideOps Escalation Gate oper
 
 1. **Automatic Escalation Blocking**: Retain human approval with manager override rather than hard blocking.
 2. **Unnecessary Hiring (Support or Engineering)**: Headcount expansion treats symptoms and funnels more noise into the engineering queue.
-3. **Complex Microservices Architecture or Heavy External Infra**: Maintain a self-contained, lightweight SQLite and Streamlit architecture.
+3. **Complex Microservices Architecture or Heavy External Infra**: Maintain a self-contained, lightweight SQLite, FastAPI and React architecture.
 4. **Unnecessary Deep Learning or LLM Integration**: Tabular Logistic Regression provides a calibrated baseline (0.646 ROC-AUC / 0.928 PR-AUC) with zero latency, complete explainability, and zero inference costs. Unstructured ticket text added no signal over metadata, and complex LLMs would add cost and latency without improving triage precision over structured checklists.
 5. **Claiming Backlog Reduction Without Actual Operational Evidence**: Measure real success through week-on-week closed tickets, median and P90 resolution times, and customer satisfaction (CSAT).
 
